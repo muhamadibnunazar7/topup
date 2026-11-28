@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBNU STORE | Top Up Game Murah & Terpercaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var t=null;
+  try{t=localStorage.getItem("theme")}catch(e){}
+  if(t!=="light"&&t!=="dark") t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+  document.documentElement.dataset.theme=t;
+})();
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#11163a; --panel:#1a2152; --line:#2e3878; --text:#eef1ff; --muted:#a3acdb;
+  --gem:#5ee6eb; --coin:#ffc93c; --danger:#ff8a8a;
+  --on-gem:#11163a; --on-coin:#11163a; --focus:#ffc93c; --price:#ffc93c;
+  --header-bg:rgba(17,22,58,.94); --sel:#212a66; --ph:#6c76ad;
+  --ticket-bg:#eef1ff; --ticket-fg:#11163a; --ticket-mute:#4b5388; --ticket-line:#aab2e0;
+  --btn-bg:#11163a; --btn-fg:#eef1ff; --btn-hover:#252e73; --msg:#b3261e;
+  --head:'Sora',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --ink:#f3f5ff; --panel:#ffffff; --line:#cdd3f0; --text:#151a45; --muted:#555d92;
+  --gem:#0e8c94; --coin:#ffc93c; --danger:#c62828;
+  --on-gem:#ffffff; --on-coin:#11163a; --focus:#1a4fd6; --price:#9a6700;
+  --header-bg:rgba(243,245,255,.94); --sel:#e3f6f7; --ph:#6b73a8;
+  --ticket-bg:#151a45; --ticket-fg:#eef1ff; --ticket-mute:#a3acdb; --ticket-line:#4a5499;
+  --btn-bg:#5ee6eb; --btn-fg:#11163a; --btn-hover:#8af0f3; --msg:#ff9a9a;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--ink);color:var(--text);font:16px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.logo{font:800 20px var(--head);text-decoration:none;color:var(--gem)}
+.bar{display:flex;align-items:center;gap:16px}
+nav{display:flex;gap:20px}
+nav a{text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--text)}
+.theme,.menu{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--text);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.theme:hover,.menu:hover{border-color:var(--gem)}
+
+#home{padding:56px 0 28px}
+#home h1{font:800 clamp(30px,6vw,52px)/1.12 var(--head);max-width:16ch}
+#home p{margin-top:14px;color:var(--muted);max-width:46ch}
+
+.layout{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start;padding-bottom:48px}
+fieldset{border:0;padding:0;margin:0 0 30px}
+legend{font:700 19px var(--head);margin-bottom:14px;padding:0}
+legend span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--coin);color:var(--on-coin);font-size:14px;margin-right:10px}
+
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:2}
+.opt label{display:block;height:100%;padding:14px 12px;background:var(--panel);border:2px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt input:checked+label{border-color:var(--gem);background:var(--sel)}
+.opt input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.opt b{display:block;font-family:var(--head)}
+.opt small{color:var(--muted)}
+.games .opt label{text-align:center;padding:0;overflow:hidden}
+.games .opt img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--line)}
+.txt{display:block}
+.games .txt{padding:10px 8px 12px}
+.games .opt b{font-size:15px}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-weight:500;margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;background:var(--panel);color:var(--text);border:2px solid var(--line);border-radius:10px;font:inherit}
+.field input::placeholder{color:var(--ph)}
+.field input[aria-invalid=true]{border-color:var(--danger)}
+.field.off{opacity:.4}
+
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.items .opt b{font-size:17px}
+.items .opt .price{color:var(--price);font-weight:700}
+.pays{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pays .opt label{text-align:center;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px}
+.pays .opt img{display:block;width:64px;height:64px;object-fit:cover;border-radius:12px;background:var(--line)}
+
+.ticket{position:sticky;top:78px;background:var(--ticket-bg);color:var(--ticket-fg);border-radius:14px;padding:24px 22px}
+.ticket h2{font:800 20px var(--head)}
+.ticket dl{margin:16px 0}
+.ticket dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
+.ticket dt{color:var(--ticket-mute)}
+.ticket dd{font-weight:700;text-align:right;word-break:break-word}
+.ticket .total{border-top:2px dashed var(--ticket-line);padding-top:14px;margin-top:6px;display:flex;justify-content:space-between;align-items:baseline}
+.ticket .total strong{font:800 26px var(--head)}
+.buy{width:100%;margin-top:18px;padding:15px;border:0;border-radius:10px;background:var(--btn-bg);color:var(--btn-fg);font:700 16px var(--head);cursor:pointer;transition:background .15s}
+.buy:hover{background:var(--btn-hover)}
+.msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--msg)}
+
+section.info{padding:44px 0;border-top:1px solid var(--line)}
+section.info h2{font:800 26px var(--head);margin-bottom:18px}
+ol{padding-left:22px;max-width:60ch}
+ol li{margin-bottom:8px}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.contact a{display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border:2px solid var(--line);border-radius:10px;text-decoration:none;font-weight:500}
+.contact a img{width:28px;height:28px;border-radius:7px;flex:none;object-fit:cover}
+.contact a.wa{background:var(--gem);border-color:var(--gem);color:var(--on-gem);font-weight:700}
+.contact a:hover{border-color:var(--gem)}
+footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .ticket{position:static}
+  .games,.pays{grid-template-columns:repeat(2,1fr)}
+  .menu{display:grid}
+  nav{display:none;position:absolute;top:66px;right:max(12px,calc((100vw - 1080px)/2 + 20px));width:min(260px,calc(100vw - 24px));flex-direction:column;gap:0;background:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:16px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  nav.open{display:flex}
+  nav a{padding:14px 18px}
+  nav a+a{border-top:1px solid var(--line)}
+}
+@media (min-width:861px){
+  .menu{display:none}
+}
+@media (max-width:480px){.fields{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home">💎 IBNU STORE</a>
+    <div class="bar">
+      <nav id="nav" aria-label="Menu utama">
+        <a href="#home">Home</a><a href="#topup">Top Up</a><a href="#cara">Cara Order</a><a href="#kontak">Kontak</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Ganti tema">🌙</button>
+      <button class="menu" id="menu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="wrap">
+      <h1>Top up game, selesai lewat WhatsApp.</h1>
+      <p>Pilih game dan item, isi ID akunmu, lalu kirim pesanan langsung ke admin. Murah, mudah, dan praktis.</p>
+    </div>
+  </section>
+
+  <section id="topup">
+    <div class="wrap layout">
+      <form id="form" novalidate>
+        <fieldset>
+          <legend><span>1</span>Pilih game</legend>
+          <div class="games" id="games"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>2</span>Masukkan data akun</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="uid">ID Player</label>
+              <input id="uid" inputmode="numeric" autocomplete="off" placeholder="Contoh: 123456789">
+            </div>
+            <div class="field" id="zoneBox">
+              <label for="zone">Zone ID (khusus MLBB)</label>
+              <input id="zone" inputmode="numeric" autocomplete="off" placeholder="Contoh: 1234">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>3</span>Pilih nominal</legend>
+          <div class="items" id="items"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>4</span>Metode pembayaran</legend>
+          <div class="pays" id="pays"></div>
+        </fieldset>
+      </form>
+
+      <aside class="ticket" aria-live="polite">
+        <h2>Pesananmu</h2>
+        <dl>
+          <div><dt>Game</dt><dd id="sGame">-</dd></div>
+          <div><dt>Akun</dt><dd id="sAcc">Belum diisi</dd></div>
+          <div><dt>Item</dt><dd id="sItem">Belum dipilih</dd></div>
+          <div><dt>Bayar via</dt><dd id="sPay">Belum dipilih</dd></div>
+        </dl>
+        <div class="total"><span>Total</span><strong id="sTotal">Rp0</strong></div>
+        <button class="buy" id="buy" type="button">Pesan via WhatsApp</button>
+        <p class="msg" id="msg" role="alert"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="info" id="cara">
+    <div class="wrap">
+      <h2>Cara order</h2>
+      <ol>
+        <li>Pilih game yang ingin di-top up.</li>
+        <li>Isi ID Player (dan Zone ID jika memilih MLBB).</li>
+        <li>Pilih jumlah Diamond, UC, atau Genesis Crystal.</li>
+        <li>Pilih metode pembayaran.</li>
+        <li>Klik Pesan via WhatsApp, pesananmu otomatis terisi di chat admin.</li>
+        <li>Bayar sesuai petunjuk admin, lalu tunggu item masuk ke akunmu.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="info" id="kontak">
+    <div class="wrap">
+      <h2>Kontak</h2>
+      <p>Ada pertanyaan sebelum order? Hubungi admin.</p>
+      <div class="contact">
+        <a class="wa" href="https://wa.me/6289685226271" target="_blank" rel="noopener"><span>Chat admin: +62 896-8522-6271</span></a>
+        <a href="https://www.instagram.com/_wrld.zarrr/" target="_blank" rel="noopener"><span>Instagram @_wrld.zarrr</span></a>
+        <a href="https://www.tiktok.com/@muhamad1bnunazar" target="_blank" rel="noopener"><span>TikTok @muhamad1bnunazar</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 IBNU STORE</footer>
+
+<script>
+const ADMIN_WA = "6289685226271";
+
+const GAMES = {
+  ff:   { name:"Free Fire",       short:"FF",   unit:"Diamond", zone:false, items:[[50,7000],[70,10000],[140,19000],[355,47000],[720,94000]] },
+  ml:   { name:"Mobile Legends",  short:"MLBB", unit:"Diamond", zone:true,  items:[[86,20000],[172,40000],[257,59000],[344,79000],[429,98000]] },
+  pubg: { name:"PUBG Mobile",     short:"PUBG", unit:"UC",      zone:false, items:[[60,15000],[325,75000],[660,150000],[1800,375000]] },
+  gi:   { name:"Genshin Impact",  short:"GI",   unit:"Genesis Crystal", zone:false, items:[[60,16000],[330,79000],[1090,249000],[2240,479000]] }
+};
+
+const PAYS = ["DANA","OVO","GoPay","QRIS"];
+
+// Utility Format Rupiah
+function formatRupiah(num) {
+  return "Rp" + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+// Inisialisasi Elemen & State
+const elGames = document.getElementById("games");
+const elItems = document.getElementById("items");
+const elPays = document.getElementById("pays");
+const inputUid = document.getElementById("uid");
+const inputZone = document.getElementById("zone");
+const zoneBox = document.getElementById("zoneBox");
+
+const sGame = document.getElementById("sGame");
+const sAcc = document.getElementById("sAcc");
+const sItem = document.getElementById("sItem");
+const sPay = document.getElementById("sPay");
+const sTotal = document.getElementById("sTotal");
+const elMsg = document.getElementById("msg");
+const btnBuy = document.getElementById("buy");
+
+let state = {
+  gameKey: null,
+  uid: "",
+  zone: "",
+  itemIdx: null,
+  payMethod: null
+};
+
+// Render Game Options
+function renderGames() {
+  elGames.innerHTML = Object.keys(GAMES).map(key => {
+    const g = GAMES[key];
+    return `
+      <div class="opt">
+        <input type="radio" name="game" id="g_${key}" value="${key}">
+        <label for="g_${key}">
+          <div class="txt">
+            <b>${g.name}</b>
+            <small>${g.short}</small>
+          </div>
+        </label>
+      </div>
+    `;
+  }).join("");
+}
+
+// Render Item Options
+function renderItems(gameKey) {
+  if (!gameKey) {
+    elItems.innerHTML = "<p style='grid-column:1/-1;color:var(--muted)'>Pilih game terlebih dahulu.</p>";
+    return;
+  }
+  const game = GAMES[gameKey];
+  elItems.innerHTML = game.items.map((item, idx) => `
+    <div class="opt">
+      <input type="radio" name="item" id="item_${idx}" value="${idx}">
+      <label for="item_${idx}">
+        <b>${item[0]} ${game.unit}</b>
+        <span class="price">${formatRupiah(item[1])}</span>
+      </label>
+    </div>
+  `).join("");
+}
+
+// Render Pay Options
+function renderPays() {
+  elPays.innerHTML = PAYS.map(pay => `
+    <div class="opt">
+      <input type="radio" name="pay" id="pay_${pay}" value="${pay}">
+      <label for="pay_${pay}">
+        <span>${pay}</span>
+      </label>
+    </div>
+  `).join("");
+}
+
+// Update Ringkasan Pesanan (Ticket)
+function updateTicket() {
+  const game = GAMES[state.gameKey];
+  
+  sGame.textContent = game ? game.name : "-";
+  
+  if (state.uid) {
+    sAcc.textContent = state.gameKey === "ml" && state.zone 
+      ? `${state.uid} (${state.zone})` 
+      : state.uid;
+  } else {
+    sAcc.textContent = "Belum diisi";
+  }
+
+  if (game && state.itemIdx !== null) {
+    const item = game.items[state.itemIdx];
+    sItem.textContent = `${item[0]} ${game.unit}`;
+    sTotal.textContent = formatRupiah(item[1]);
+  } else {
+    sItem.textContent = "Belum dipilih";
+    sTotal.textContent = "Rp0";
+  }
+
+  sPay.textContent = state.payMethod ? state.payMethod : "Belum dipilih";
+  elMsg.textContent = "";
+}
+
+// Event Listeners
+elGames.addEventListener("change", (e) => {
+  state.gameKey = e.target.value;
+  state.itemIdx = null; // Reset item jika game berganti
+  
+  if (GAMES[state.gameKey].zone) {
+    zoneBox.classList.remove("off");
+    inputZone.disabled = false;
+  } else {
+    zoneBox.classList.add("off");
+    inputZone.disabled = true;
+    inputZone.value = "";
+    state.zone = "";
+  }
+
+  renderItems(state.gameKey);
+  updateTicket();
+});
+
+elItems.addEventListener("change", (e) => {
+  state.itemIdx = parseInt(e.target.value, 10);
+  updateTicket();
+});
+
+elPays.addEventListener("change", (e) => {
+  state.payMethod = e.target.value;
+  updateTicket();
+});
+
+inputUid.addEventListener("input", (e) => {
+  state.uid = e.target.value.trim();
+  inputUid.removeAttribute("aria-invalid");
+  updateTicket();
+});
+
+inputZone.addEventListener("input", (e) => {
+  state.zone = e.target.value.trim();
+  inputZone.removeAttribute("aria-invalid");
+  updateTicket();
+});
+
+// Pembelian via WhatsApp
+btnBuy.addEventListener("click", () => {
+  if (!state.gameKey) {
+    elMsg.textContent = "Silakan pilih game terlebih dahulu!";
+    return;
+  }
+  if (!state.uid) {
+    elMsg.textContent = "ID Player wajib diisi!";
+    inputUid.setAttribute("aria-invalid", "true");
+    inputUid.focus();
+    return;
+  }
+  if (GAMES[state.gameKey].zone && !state.zone) {
+    elMsg.textContent = "Zone ID wajib diisi untuk Mobile Legends!";
+    inputZone.setAttribute("aria-invalid", "true");
+    inputZone.focus();
+    return;
+  }
+  if (state.itemIdx === null) {
+    elMsg.textContent = "Silakan pilih nominal item!";
+    return;
+  }
+  if (!state.payMethod) {
+    elMsg.textContent = "Silakan pilih metode pembayaran!";
+    return;
+  }
+
+  const game = GAMES[state.gameKey];
+  const item = game.items[state.itemIdx];
+  const accText = game.zone ? `${state.uid} (${state.zone})` : state.uid;
+
+  const text = `Halo Admin IBNU STORE, saya mau order top up game:\n\n` +
+               `🎮 Game: ${game.name}\n` +
+               `🆔 ID Player: ${accText}\n` +
+               `💎 Item: ${item[0]} ${game.unit}\n` +
+               `💳 Pembayaran: ${state.payMethod}\n` +
+               `💰 Total: ${formatRupiah(item[1])}\n\n` +
+               `Mohon diproses, terima kasih!`;
+
+  const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(text)}`;
+  window.open(waUrl, "_blank");
+});
+
+// Toggle Theme & Navigation Menu Mobile
+const btnTheme = document.getElementById("theme");
+const btnMenu = document.getElementById("menu");
+const elNav = document.getElementById("nav");
+
+btnTheme.addEventListener("click", () => {
+  const currentTheme = document.documentElement.dataset.theme;
+  const nextTheme = currentTheme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = nextTheme;
+  localStorage.setItem("theme", nextTheme);
+  btnTheme.textContent = nextTheme === "light" ? "☀️" : "🌙";
+});
+
+btnMenu.addEventListener("click", () => {
+  const isOpen = elNav.classList.toggle("open");
+  btnMenu.setAttribute("aria-expanded", isOpen);
+});
+
+// Inisialisasi awal UI
+renderGames();
+renderItems(null);
+renderPays();
+btnTheme.textContent = document.documentElement.dataset.theme === "light" ? "☀️" : "🌙";
+</script>
+</body>
+</html>
